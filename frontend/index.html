@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Data Analysis Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-chart-line"></i> Scientific Data Analysis</h1>
+                <div class="header-info">
+                    <span class="project-name" id="currentProjectName">No Project Selected</span>
+                    <button class="btn-icon" id="newProjectBtn" title="New Project">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Left Panel: Chat Interface -->
+            <div class="panel chat-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-comments"></i> Assistant</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                <p><strong>Welcome!</strong> I'm your data analysis assistant.</p>
+                                <p>To get started:</p>
+                                <ol>
+                                    <li>Create a new project or upload a dataset</li>
+                                    <li>I'll analyze your data and suggest appropriate statistical tests</li>
+                                    <li>Run analyses and view results in real-time</li>
+                                </ol>
+                                <p>Try saying: "Create a new RCT project" or upload a CSV file!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop CSV/Excel files here</p>
+                            <button class="btn-secondary" id="browseBtn">Browse Files</button>
+                            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                        </div>
+                        <div class="chat-input-container">
+                            <textarea
+                                id="chatInput"
+                                placeholder="Ask me anything or describe your analysis needs..."
+                                rows="1"></textarea>
+                            <button id="sendBtn" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Code Viewer -->
+            <div class="panel code-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-code"></i> Analysis Code</h2>
+                    <div class="panel-actions">
+                        <button class="btn-icon" id="copyCodeBtn" title="Copy Code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="btn-icon" id="downloadCodeBtn" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="code-viewer" id="codeViewer">
+                        <pre><code class="language-python" id="codeContent"># Your analysis code will appear here
+
+# Example:
+import pandas as pd
+import numpy as np
+from scipy import stats
+
+# Load data
+df = pd.read_csv('your_data.csv')
+
+# Perform analysis
+# Results will be generated when you run an analysis</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Results & Visualizations -->
+            <div class="panel results-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-bar"></i> Results</h2>
+                    <div class="panel-actions">
+                        <button class="btn-icon" id="exportResultsBtn" title="Export Results">
+                            <i class="fas fa-file-export"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="results-viewer" id="resultsViewer">
+                        <div class="placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Results and visualizations will appear here</p>
+                            <p class="placeholder-hint">Upload data and run an analysis to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: New Project -->
+    <div class="modal" id="newProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Research Project</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newProjectForm">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title *</label>
+                        <input type="text" id="projectTitle" required
+                               placeholder="e.g., Effect of Drug X on Blood Pressure">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="researchQuestion">Research Question *</label>
+                        <textarea id="researchQuestion" required rows="2"
+                                  placeholder="What are you trying to answer?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hypothesis">Hypothesis</label>
+                        <textarea id="hypothesis" rows="2"
+                                  placeholder="Your expected outcome (optional)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studyDesign">Study Design</label>
+                        <select id="studyDesign">
+                            <option value="">Select study design</option>
+                            <option value="randomized_controlled_trial">Randomized Controlled Trial (RCT)</option>
+                            <option value="cohort">Cohort Study</option>
+                            <option value="case_control">Case-Control Study</option>
+                            <option value="cross_sectional">Cross-Sectional Study</option>
+                            <option value="observational">Observational Study</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryOutcome">Primary Outcome Variable</label>
+                        <input type="text" id="primaryOutcome"
+                               placeholder="e.g., systolic_bp_change">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="independentVariable">Independent Variable</label>
+                        <input type="text" id="independentVariable"
+                               placeholder="e.g., treatment_group">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary modal-cancel">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="js/api.js?v=4"></script>
+    <script src="js/claude.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+</body>
+</html>
